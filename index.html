@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard Casa de Carne Barcellos</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🥩</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0d0f14;--panel:#13161e;--panel2:#181c26;--border:#232840;
+  --brand:#d9622c;
+  --blue:#3987e5;--orange:#d95926;--aqua:#199e70;--yellow:#c98500;
+  --magenta:#d55181;--violet:#9085e9;--red:#e66767;
+  --text:#f2f0ea;--text2:#c3c2b7;--muted:#898781;
+  --grid:#2c2c2a;--baseline:#383835;
+  --good:#0ca30c;--warn:#fab219;--serious:#ec835a;--crit:#d03b3b;
+  --fh:'Syne',sans-serif;--fm:'DM Mono',monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:var(--fh);min-height:100vh}
+::-webkit-scrollbar{height:8px;width:8px}
+::-webkit-scrollbar-thumb{background:var(--border);border-radius:4px}
+header{background:var(--panel);border-bottom:1px solid var(--border);padding:14px 24px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;flex-wrap:wrap;gap:10px}
+.logo{display:flex;align-items:center;gap:10px}
+.logo-icon{width:34px;height:34px;background:var(--brand);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:18px}
+.logo-text{font-size:14px;font-weight:800;letter-spacing:.03em}
+.logo-sub{font-size:10px;color:var(--muted);font-family:var(--fm);margin-top:2px}
+.hbadge{background:#1e2230;border:1px solid var(--border);border-radius:20px;padding:5px 13px;font-size:11px;font-family:var(--fm);color:var(--muted)}
+.hbadge span{color:var(--brand);font-weight:600}
+.tab-bar{background:var(--panel2);border-bottom:1px solid var(--border);padding:0 24px;display:flex;gap:4px;overflow-x:auto}
+.tab-btn{padding:12px 20px 10px;border:none;background:transparent;color:var(--muted);font-family:var(--fh);font-size:13px;font-weight:700;cursor:pointer;border-bottom:2px solid transparent;transition:.15s;white-space:nowrap}
+.tab-btn:hover{color:var(--text)}
+.tab-btn.active{color:var(--brand);border-bottom-color:var(--brand)}
+.sub-tab-bar{background:var(--panel);border-bottom:1px solid var(--border);padding:8px 24px;display:flex;gap:6px;flex-wrap:wrap}
+.sub-tab-btn{padding:6px 14px;border-radius:6px;border:1px solid transparent;background:transparent;color:var(--muted);font-family:var(--fm);font-size:11px;font-weight:500;cursor:pointer;transition:.15s}
+.sub-tab-btn:hover{color:var(--text);border-color:var(--border)}
+.sub-tab-btn.active{background:var(--brand);color:#fff;font-weight:700}
+main{padding:16px 24px 40px;max-width:1440px;margin:0 auto}
+.page{display:none}
+.page.active{display:block}
+.filter-bar{background:var(--panel2);border:1px solid var(--border);border-radius:10px;padding:10px 14px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.fl{font-size:10px;font-family:var(--fm);color:var(--muted);text-transform:uppercase;letter-spacing:.08em;white-space:nowrap}
+.fsel,.finput{padding:5px 9px;border-radius:6px;border:1px solid var(--border);background:var(--panel);color:var(--text);font-family:var(--fm);font-size:12px}
+.finput{min-width:160px}
+.chip-btn{padding:5px 12px;border-radius:6px;border:1px solid var(--border);background:transparent;color:var(--muted);font-family:var(--fm);font-size:11px;cursor:pointer;transition:.15s}
+.chip-btn:hover{border-color:var(--brand);color:var(--brand)}
+.chip-btn.active{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:700}
+.chip-row{display:flex;gap:6px;flex-wrap:wrap}
+.kpi-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-bottom:12px}
+.kpi-card{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:14px;--kc:var(--brand)}
+.kpi-card.clickable{cursor:pointer;transition:.15s}
+.kpi-card.clickable:hover{border-color:var(--kc)}
+.kpi-card.selected{border-color:var(--kc);box-shadow:0 0 0 1px var(--kc) inset}
+.kico{font-size:16px;margin-bottom:4px}
+.klbl{font-size:10px;color:var(--muted);font-family:var(--fm);text-transform:uppercase;letter-spacing:.07em;margin-bottom:6px}
+.kval{font-size:21px;font-weight:800;color:var(--kc);font-family:var(--fh)}
+.ksub{font-size:10px;color:var(--muted);font-family:var(--fm);margin-top:3px}
+.panel-box{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:16px;margin-bottom:12px}
+.panel-title{font-size:10px;color:var(--muted);font-family:var(--fm);text-transform:uppercase;letter-spacing:.08em;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center}
+.grid-2{display:grid;grid-template-columns:1.3fr 1fr;gap:12px}
+.grid-2.rev{grid-template-columns:1fr 1.3fr}
+@media(max-width:900px){.grid-2,.grid-2.rev{grid-template-columns:1fr}}
+table{width:100%;border-collapse:collapse;font-family:var(--fm);font-size:11.5px}
+th{text-align:left;color:var(--muted);font-weight:500;text-transform:uppercase;letter-spacing:.06em;font-size:9.5px;padding:8px 10px;border-bottom:1px solid var(--border);position:sticky;top:0;background:var(--panel)}
+td{padding:7px 10px;border-bottom:1px solid #1b1e29;color:var(--text2)}
+tr:hover td{background:#181c26}
+.tr{text-align:right;font-variant-numeric:tabular-nums}
+.money{color:var(--text)}
+.tbl-wrap{max-height:440px;overflow:auto;border:1px solid var(--border);border-radius:8px}
+.empty-msg{text-align:center;color:var(--muted);padding:26px;font-family:var(--fm);font-size:11px}
+.badge{display:inline-block;padding:2px 8px;border-radius:20px;font-size:10px;font-family:var(--fm);font-weight:600}
+.badge.zero{background:rgba(25,158,112,.18);color:var(--aqua)}
+.badge.red{background:rgba(214,73,73,.2);color:var(--red)}
+.badge.yellow{background:rgba(201,133,0,.2);color:var(--yellow)}
+.badge.violet{background:rgba(144,133,233,.2);color:var(--violet)}
+.chart-svg{width:100%;display:block}
+.axis-lbl{font-family:var(--fm);font-size:9.5px;fill:var(--muted)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:8px;font-family:var(--fm);font-size:10.5px;color:var(--text2)}
+.legend-dot{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:5px}
+.tooltip{position:fixed;pointer-events:none;background:#1d2130;border:1px solid var(--border);border-radius:8px;padding:8px 10px;font-family:var(--fm);font-size:11px;color:var(--text);z-index:1000;display:none;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+footer{text-align:center;padding:24px;color:var(--muted);font-family:var(--fm);font-size:10.5px}
+.loading{color:var(--muted);font-family:var(--fm);font-size:11px;padding:20px;text-align:center}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <div class="logo-icon">🥩</div>
+    <div>
+      <div class="logo-text">CASA DE CARNE BARCELLOS</div>
+      <div class="logo-sub">Dashboard Fiscal &amp; Comercial</div>
+    </div>
+  </div>
+  <div class="hbadge">Atualizado em <span id="hdr-updated">—</span></div>
+</header>
+
+<div class="tab-bar" id="main-tab-bar">
+  <button class="tab-btn active" data-tab="comercial">📊 Comercial</button>
+  <button class="tab-btn" data-tab="fiscal">🧾 Fiscal</button>
+</div>
+
+<div class="sub-tab-bar" id="sub-tab-comercial">
+  <button class="sub-tab-btn active" data-page="resumo">Resumo</button>
+  <button class="sub-tab-btn" data-page="saidas">Saídas (Vendas)</button>
+  <button class="sub-tab-btn" data-page="entradas">Entradas (Compras)</button>
+</div>
+<div class="sub-tab-bar" id="sub-tab-fiscal" style="display:none">
+  <button class="sub-tab-btn active" data-page="icms">ICMS</button>
+  <button class="sub-tab-btn" data-page="pc">PIS/Cofins</button>
+  <button class="sub-tab-btn" data-page="sequencia">Sequência de Notas</button>
+  <button class="sub-tab-btn" data-page="reforma">Reforma Tributária</button>
+  <button class="sub-tab-btn" data-page="conferencia">Conferência</button>
+</div>
+
+<main>
+
+<div class="page active" id="page-resumo">
+  <div class="kpi-row" id="resumo-kpi"></div>
+  <div class="panel-box">
+    <div class="panel-title"><span>Vendas × Compras por período</span></div>
+    <div id="resumo-chart"></div>
+  </div>
+  <div class="grid-2">
+    <div class="panel-box">
+      <div class="panel-title">Top produtos vendidos</div>
+      <div class="tbl-wrap"><table><thead><tr><th>Produto</th><th>NCM</th><th class="tr">Qtd</th><th class="tr">Total</th></tr></thead><tbody id="resumo-top-s"></tbody></table></div>
+    </div>
+    <div class="panel-box">
+      <div class="panel-title">Top produtos comprados</div>
+      <div class="tbl-wrap"><table><thead><tr><th>Produto</th><th>NCM</th><th class="tr">Qtd</th><th class="tr">Total</th></tr></thead><tbody id="resumo-top-e"></tbody></table></div>
+    </div>
+  </div>
+</div>
+
+<div class="page" id="page-saidas">
+  <div class="filter-bar" id="filter-saidas"></div>
+  <div class="kpi-row" id="saidas-kpi"></div>
+  <div class="panel-box">
+    <div class="panel-title">Vendas por dia</div>
+    <div id="saidas-chart"></div>
+  </div>
+  <div class="grid-2">
+    <div class="panel-box">
+      <div class="panel-title">Produtos</div>
+      <div class="tbl-wrap"><table><thead><tr><th>Produto</th><th>NCM</th><th class="tr">CFOP</th><th class="tr">Qtd</th><th class="tr">Total</th></tr></thead><tbody id="saidas-prods"></tbody></table></div>
+    </div>
+    <div class="panel-box">
+      <div class="panel-title">Lançamentos</div>
+      <div class="tbl-wrap"><table><thead><tr><th>Data</th><th>Doc</th><th>Produto</th><th class="tr">CFOP</th><th class="tr">Qtd</th><th class="tr">Valor</th></tr></thead><tbody id="saidas-detail"></tbody></table></div>
+    </div>
+  </div>
+</div>
+
+<div class="page" id="page-entradas">
+  <div class="filter-bar" id="filter-entradas"></div>
+  <div class="kpi-row" id="entradas-kpi"></div>
+  <div class="panel-box">
+    <div class="panel-title">Compras por dia</div>
+    <div id="entradas-chart"></div>
+  </div>
+  <div class="grid-2">
+    <div class="panel-box">
+      <div class="panel-title">Produtos</div>
+      <div class="tbl-wrap"><table><thead><tr><th>Produto</th><th>NCM</th><th class="tr">CFOP</th><th class="tr">Qtd</th><th class="tr">Total</th></tr></thead><tbody id="entradas-prods"></tbody></table></div>
+    </div>
+    <div class="panel-box">
+      <div class="panel-title">Lançamentos</div>
+      <div class="tbl-wrap"><table><thead><tr><th>Data</th><th>Doc</th><th>Produto</th><th class="tr">CFOP</th><th class="tr">Qtd</th><th class="tr">Valor</th></tr></thead><tbody id="entradas-detail"></tbody></table></div>
+    </div>
+  </div>
+</div>
+
+<div class="page" id="page-icms">
+  <div class="kpi-row" id="icms-kpi"></div>
+  <div class="panel-box">
+    <div class="panel-title">Débito × Crédito de ICMS por período</div>
+    <div id="icms-chart"></div>
+  </div>
+  <div class="panel-box">
+    <div class="panel-title">Resumo por período</div>
+    <div class="tbl-wrap"><table><thead><tr><th>Período</th><th class="tr">Débito (saídas)</th><th class="tr">Crédito (entradas)</th><th class="tr">A recolher</th></tr></thead><tbody id="icms-tbody"></tbody></table></div>
+  </div>
+</div>
+
+<div class="page" id="page-pc">
+  <div class="kpi-row" id="pc-kpi"></div>
+  <div class="panel-box">
+    <div class="panel-title">Débito × Crédito de PIS/Cofins por período</div>
+    <div id="pc-chart"></div>
+  </div>
+  <div class="panel-box">
+    <div class="panel-title">Resumo por período</div>
+    <div class="tbl-wrap"><table><thead><tr><th>Período</th><th class="tr">PIS a recolher</th><th class="tr">Cofins a recolher</th><th class="tr">Total</th></tr></thead><tbody id="pc-tbody"></tbody></table></div>
+  </div>
+</div>
+
+<div class="page" id="page-sequencia">
+  <div class="kpi-row" id="seq-kpi"></div>
+  <div class="panel-box">
+    <div class="panel-title">Quebras de numeração encontradas</div>
+    <div class="tbl-wrap"><table><thead><tr><th>Período</th><th class="tr">Faltando de</th><th class="tr">até</th><th class="tr">Qtd docs</th><th>Doc anterior</th><th>Próximo doc</th></tr></thead><tbody id="seq-gaps"></tbody></table></div>
+  </div>
+  <div class="panel-box">
+    <div class="panel-title">Resumo por período</div>
+    <div class="tbl-wrap"><table><thead><tr><th>Período</th><th class="tr">Docs emitidos</th><th class="tr">Faixa</th><th class="tr">Esperado</th><th class="tr">Faltantes</th></tr></thead><tbody id="seq-period"></tbody></table></div>
+  </div>
+</div>
+
+<div class="page" id="page-reforma">
+  <div class="kpi-row" id="rt-kpi"></div>
+  <div class="panel-box" style="font-size:11.5px;color:var(--muted);font-family:var(--fm);line-height:1.6">
+    Classificação oficial por NCM segundo os Anexos da LC 214/2025 (Cesta Básica Nacional = alíquota zero de IBS/CBS;
+    Anexo VII = redução de 60%). Carnes in natura (bovina, suína, aves etc.) normalmente caem na Cesta Básica Nacional;
+    embutidos e produtos industrializados de carne costumam ficar fora dela. Confira sempre com o contador antes de
+    decisões fiscais.
+  </div>
+  <div class="panel-box">
+    <div class="panel-title">Produtos vendidos por NCM <span id="rt-filter-label" style="color:var(--muted);font-weight:400"></span></div>
+    <div class="tbl-wrap"><table><thead><tr><th>NCM</th><th>Descrição TIPI</th><th>Classificação</th><th class="tr">Redução</th><th class="tr">IBS</th><th class="tr">CBS</th><th class="tr">Vendido</th></tr></thead><tbody id="rt-tbody"></tbody></table></div>
+  </div>
+</div>
+
+<div class="page" id="page-conferencia">
+  <div class="kpi-row" id="conf-kpi"></div>
+  <div class="panel-box" style="font-size:11.5px;color:var(--muted);font-family:var(--fm);line-height:1.6">
+    Como a Barcellos não tem uma tabela oficial de regras fiscais por NCM (isso é algo específico do setor
+    farmacêutico), esta conferência compara os próprios lançamentos de venda entre si: quando o mesmo NCM aparece
+    com mais de uma combinação de CST/alíquota de ICMS ou PIS/Cofins, é sinal de possível erro de digitação ou
+    classificação a revisar.
+  </div>
+  <div class="panel-box">
+    <div class="panel-title">NCMs com combinações divergentes de CST/alíquota</div>
+    <div id="conf-list"></div>
+  </div>
+</div>
+
+</main>
+
+<footer>Casa de Carne Barcellos — dados gerados automaticamente pelo atualizar_barcellos.py</footer>
+<div class="tooltip" id="chart-tooltip"></div>
+
+<script src="dados/resumo_dados.js?v=1"></script>
+<script>
+// ══════════════════════════════════════════════════════════════════════════
+// Helpers gerais
+// ══════════════════════════════════════════════════════════════════════════
+const IDX = {DATA:0,DOC:1,PRODUTO:2,DESC:3,CFOP:4,NCM:5,QTY:6,VLIQ:7,
+  BASE_ICMS:8,ALIQ_ICMS:9,VAL_ICMS:10,CST_ICMS:11,
+  BASE_PIS:12,ALIQ_PIS:13,VAL_PIS:14,CST_PIS:15,
+  BASE_COF:16,ALIQ_COF:17,VAL_COF:18,CST_COF:19};
+
+const fmtMoney = new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'});
+const fmtNum2 = new Intl.NumberFormat('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
+const fmtNum0 = new Intl.NumberFormat('pt-BR',{maximumFractionDigits:0});
+function money(v){return fmtMoney.format(v||0)}
+function num(v){return fmtNum2.format(v||0)}
+function int(v){return fmtNum0.format(v||0)}
+function pct(v){return (v==null?'—':fmtNum2.format(v)+'%')}
+function fmtRate(s){
+  if(s==null || s==='—' || s==='') return '—';
+  const n=parseFloat(String(s).replace(',','.'));
+  return isNaN(n) ? String(s) : fmtNum2.format(n)+'%';
+}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function periodLabel(p){const m={'01':'Jan','02':'Fev','03':'Mar','04':'Abr','05':'Mai','06':'Jun','07':'Jul','08':'Ago','09':'Set','10':'Out','11':'Nov','12':'Dez'};const parts=String(p).split('-');return (m[parts[1]]||parts[1])+'/'+parts[0].slice(2)}
+
+let DATA_LOADED=false, TIPI_LOADED=false;
+
+function loadScript(src){
+  return new Promise((resolve,reject)=>{
+    const s=document.createElement('script');
+    s.src=src; s.onload=resolve; s.onerror=()=>reject(new Error('Falha ao carregar '+src));
+    document.body.appendChild(s);
+  });
+}
+
+// ══════════════════════════════════════════════════════════════════════════
+// Gráfico de barras agrupadas em SVG (sem dependência externa)
+// ══════════════════════════════════════════════════════════════════════════
+function barChart(container, {labels, series, height=220, valueFmt=money}){
+  container.innerHTML='';
+  if(!labels.length){container.innerHTML='<div class="empty-msg">Sem dados para o período selecionado.</div>';return}
+  const W=Math.max(container.clientWidth||600,320), H=height;
+  const padL=54, padR=10, padT=10, padB=26;
+  const plotW=W-padL-padR, plotH=H-padT-padB;
+  const maxV=Math.max(1, ...series.flatMap(s=>s.values));
+  const n=labels.length, g=series.length;
+  const groupW=plotW/n;
+  const barGap=2, barW=Math.max(2,(groupW-8)/g - barGap);
+
+  const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+  svg.setAttribute('class','chart-svg'); svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  svg.setAttribute('preserveAspectRatio','none'); svg.style.height=H+'px';
+
+  const ticks=4;
+  for(let t=0;t<=ticks;t++){
+    const v=maxV*t/ticks, y=padT+plotH-(v/maxV)*plotH;
+    const line=document.createElementNS(svg.namespaceURI,'line');
+    line.setAttribute('x1',padL);line.setAttribute('x2',W-padR);line.setAttribute('y1',y);line.setAttribute('y2',y);
+    line.setAttribute('stroke','var(--grid)');line.setAttribute('stroke-width','1');
+    svg.appendChild(line);
+    const txt=document.createElementNS(svg.namespaceURI,'text');
+    txt.setAttribute('x',padL-6);txt.setAttribute('y',y+3);txt.setAttribute('text-anchor','end');
+    txt.setAttribute('class','axis-lbl');
+    txt.textContent = maxV>=1000 ? (v/1000).toFixed(0)+'k' : v.toFixed(0);
+    svg.appendChild(txt);
+  }
+
+  const bars=[];
+  labels.forEach((lbl,i)=>{
+    const gx=padL+i*groupW;
+    series.forEach((s,si)=>{
+      const v=s.values[i]||0;
+      const bh=(v/maxV)*plotH;
+      const bx=gx+4+si*(barW+barGap);
+      const by=padT+plotH-bh;
+      const rect=document.createElementNS(svg.namespaceURI,'rect');
+      rect.setAttribute('x',bx);rect.setAttribute('y',by);
+      rect.setAttribute('width',barW);rect.setAttribute('height',Math.max(bh,0));
+      rect.setAttribute('rx',Math.min(3,barW/2));
+      rect.setAttribute('fill',s.color);
+      svg.appendChild(rect);
+      bars.push({x:bx,y:by,w:barW,h:bh,label:lbl,series:s.name,color:s.color,value:v});
+    });
+    const txt=document.createElementNS(svg.namespaceURI,'text');
+    txt.setAttribute('x',gx+groupW/2);txt.setAttribute('y',H-8);txt.setAttribute('text-anchor','middle');
+    txt.setAttribute('class','axis-lbl'); txt.textContent=lbl;
+    svg.appendChild(txt);
+  });
+
+  const baseline=document.createElementNS(svg.namespaceURI,'line');
+  baseline.setAttribute('x1',padL);baseline.setAttribute('x2',W-padR);
+  baseline.setAttribute('y1',padT+plotH);baseline.setAttribute('y2',padT+plotH);
+  baseline.setAttribute('stroke','var(--baseline)');baseline.setAttribute('stroke-width','1');
+  svg.appendChild(baseline);
+
+  const tip=document.getElementById('chart-tooltip');
+  svg.addEventListener('mousemove',e=>{
+    const rect=svg.getBoundingClientRect();
+    const scaleX=W/rect.width;
+    const mx=(e.clientX-rect.left)*scaleX;
+    let hit=null,dist=Infinity;
+    bars.forEach(b=>{
+      const cx=b.x+b.w/2, d=Math.abs(cx-mx);
+      if(mx>=b.x-4 && mx<=b.x+b.w+4 && d<dist){dist=d;hit=b}
+    });
+    if(hit){
+      tip.style.display='block';
+      tip.style.left=(e.clientX+14)+'px'; tip.style.top=(e.clientY+10)+'px';
+      tip.innerHTML=`<b>${esc(hit.label)}</b><br>${esc(hit.series)}: ${valueFmt(hit.value)}`;
+    } else tip.style.display='none';
+  });
+  svg.addEventListener('mouseleave',()=>tip.style.display='none');
+
+  container.appendChild(svg);
+  if(series.length>1){
+    const leg=document.createElement('div'); leg.className='legend';
+    series.forEach(s=>{leg.innerHTML+=`<span><span class="legend-dot" style="background:${s.color}"></span>${esc(s.name)}</span>`});
+    container.appendChild(leg);
+  }
+}
+
+function sparkline(el, values, color){
+  if(!values.length){return}
+  const W=100,H=28,max=Math.max(...values,0.0001),min=Math.min(...values,0);
+  const range=(max-min)||1;
+  const pts=values.map((v,i)=>{
+    const x=(i/(values.length-1||1))*W;
+    const y=H-((v-min)/range)*H;
+    return `${x.toFixed(1)},${y.toFixed(1)}`;
+  }).join(' ');
+  el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:28px;margin-top:4px;opacity:.85"><polyline points="${pts}" fill="none" stroke="${color}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+}
+
+// ══════════════════════════════════════════════════════════════════════════
+// Filtros / agregação a partir de DETAIL_S / DETAIL_E
+// ══════════════════════════════════════════════════════════════════════════
+function filterOptions(detail){
+  const periods=new Set(), cfops=new Set(), ncms=new Set();
+  detail.forEach(r=>{periods.add(r[IDX.DATA].slice(0,7)); cfops.add(r[IDX.CFOP]); ncms.add(r[IDX.NCM])});
+  return {periods:[...periods].sort(), cfops:[...cfops].sort((a,b)=>a-b), ncms:[...ncms].sort()};
+}
+
+function applyFilters(detail, f){
+  return detail.filter(r=>{
+    if(f.period && f.period!=='all' && !r[IDX.DATA].startsWith(f.period)) return false;
+    if(f.cfop && f.cfop!=='all' && String(r[IDX.CFOP])!==String(f.cfop)) return false;
+    if(f.ncm && f.ncm!=='all' && r[IDX.NCM]!==f.ncm) return false;
+    if(f.q){
+      const q=f.q.toLowerCase();
+      if(!r[IDX.DESC].toLowerCase().includes(q) && !r[IDX.PRODUTO].toLowerCase().includes(q)) return false;
+    }
+    return true;
+  });
+}
+
+function aggregateDaily(rows){
+  const byDate=new Map();
+  rows.forEach(r=>{
+    const d=r[IDX.DATA];
+    if(!byDate.has(d)) byDate.set(d,{liq:0,qty:0});
+    const o=byDate.get(d); o.liq+=r[IDX.VLIQ]; o.qty+=r[IDX.QTY];
+  });
+  const dates=[...byDate.keys()].sort();
+  return {dates, liq:dates.map(d=>byDate.get(d).liq), qty:dates.map(d=>byDate.get(d).qty)};
+}
+
+function aggregateProducts(rows){
+  const byKey=new Map();
+  rows.forEach(r=>{
+    const key=r[IDX.PRODUTO]+'|'+r[IDX.CFOP];
+    if(!byKey.has(key)) byKey.set(key,{produto:r[IDX.PRODUTO],desc:r[IDX.DESC],cfop:r[IDX.CFOP],ncm:r[IDX.NCM],qty:0,liq:0});
+    const o=byKey.get(key); o.qty+=r[IDX.QTY]; o.liq+=r[IDX.VLIQ];
+  });
+  return [...byKey.values()].sort((a,b)=>b.liq-a.liq);
+}
+
+function fmtDateBR(d){const [y,m,dd]=d.split('-');return `${dd}/${m}`}
+
+// ══════════════════════════════════════════════════════════════════════════
+// Navegação de abas
+// ══════════════════════════════════════════════════════════════════════════
+const renderers={};
+document.getElementById('main-tab-bar').addEventListener('click',e=>{
+  const btn=e.target.closest('.tab-btn'); if(!btn) return;
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  const tab=btn.dataset.tab;
+  document.getElementById('sub-tab-comercial').style.display = tab==='comercial'?'flex':'none';
+  document.getElementById('sub-tab-fiscal').style.display = tab==='fiscal'?'flex':'none';
+  const firstSub = tab==='comercial' ? 'resumo' : 'icms';
+  showPage(firstSub);
+});
+document.querySelectorAll('.sub-tab-bar').forEach(bar=>{
+  bar.addEventListener('click',e=>{
+    const btn=e.target.closest('.sub-tab-btn'); if(!btn) return;
+    bar.querySelectorAll('.sub-tab-btn').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    showPage(btn.dataset.page);
+  });
+});
+function showPage(page){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  const el=document.getElementById('page-'+page);
+  if(el) el.classList.add('active');
+  if(page==='reforma') ensureTipi().then(()=>renderers.reforma && renderers.reforma());
+  else if(renderers[page]) renderers[page]();
+}
+
+// ══════════════════════════════════════════════════════════════════════════
+// RESUMO (usa apenas RESUMO_DATA - carrega instantâneo)
+// ══════════════════════════════════════════════════════════════════════════
+function renderResumoKpis(){
+  const R=window.RESUMO_DATA; if(!R) return;
+  const a=R.all;
+  document.getElementById('hdr-updated').textContent = R.generated_at ? new Date(R.generated_at).toLocaleString('pt-BR') : '—';
+  const cards=[
+    {c:'--aqua',ic:'💰',lbl:'Total Vendas',val:money(a.vendas),sub:R.periods.length+' período(s)'},
+    {c:'--blue',ic:'📦',lbl:'Total Compras',val:money(a.compras),sub:'entradas no período'},
+    {c:'--yellow',ic:'📈',lbl:'Margem Bruta',val:money(a.margem),sub:'vendas − compras'},
+    {c:'--violet',ic:'🧾',lbl:'ICMS a Recolher',val:money(a.icms_a_recolher),sub:'débito − crédito'},
+    {c:'--red',ic:'📋',lbl:'PIS+Cofins a Recolher',val:money(a.pis_a_recolher+a.cofins_a_recolher),sub:'débito − crédito'},
+  ];
+  document.getElementById('resumo-kpi').innerHTML=cards.map(c=>`
+    <div class="kpi-card" style="--kc:var(${c.c})">
+      <div class="kico">${c.ic}</div><div class="klbl">${c.lbl}</div>
+      <div class="kval">${c.val}</div><div class="ksub">${c.sub}</div>
+    </div>`).join('');
+}
+function renderResumoChart(){
+  const R=window.RESUMO_DATA; if(!R) return;
+  const vendas=R.periods.map(p=>R.by_period[p].vendas);
+  const compras=R.periods.map(p=>R.by_period[p].compras);
+  barChart(document.getElementById('resumo-chart'), {
+    labels:R.labels,
+    series:[
+      {name:'Vendas', values:vendas, color:'var(--orange)'},
+      {name:'Compras', values:compras, color:'var(--blue)'},
+    ]
+  });
+}
+function renderResumoTops(){
+  if(!DATA_LOADED) return;
+  const topRow=(p,dir)=>`<tr><td>${esc(p.p)}</td><td>${esc(p.ncm)}</td><td class="tr">${num(p.qty)}</td><td class="tr money">${money(p.liq)}</td></tr>`;
+  document.getElementById('resumo-top-s').innerHTML = window.PRODS.slice(0,10).map(topRow).join('') || '<tr><td colspan="4" class="empty-msg">Sem dados</td></tr>';
+  document.getElementById('resumo-top-e').innerHTML = window.PRODS_E.slice(0,10).map(topRow).join('') || '<tr><td colspan="4" class="empty-msg">Sem dados</td></tr>';
+}
+renderers.resumo=function(){renderResumoKpis(); renderResumoChart(); renderResumoTops();};
+
+// ══════════════════════════════════════════════════════════════════════════
+// SAÍDAS / ENTRADAS (comercial, com filtros)
+// ══════════════════════════════════════════════════════════════════════════
+const state={saidas:{period:'all',cfop:'all',ncm:'all',q:''}, entradas:{period:'all',cfop:'all',ncm:'all',q:''}};
+
+function renderFilterBar(kind, detail){
+  const opts=filterOptions(detail);
+  const f=state[kind];
+  const el=document.getElementById('filter-'+kind);
+  el.innerHTML=`
+    <span class="fl">Período</span>
+    <select class="fsel" data-f="period">
+      <option value="all">Todos</option>
+      ${opts.periods.map(p=>`<option value="${p}" ${f.period===p?'selected':''}>${esc(periodLabel(p))}</option>`).join('')}
+    </select>
+    <span class="fl">CFOP</span>
+    <select class="fsel" data-f="cfop">
+      <option value="all">Todos</option>
+      ${opts.cfops.map(c=>`<option value="${c}" ${String(f.cfop)===String(c)?'selected':''}>${c}</option>`).join('')}
+    </select>
+    <span class="fl">NCM</span>
+    <select class="fsel" data-f="ncm">
+      <option value="all">Todos</option>
+      ${opts.ncms.map(n=>`<option value="${esc(n)}" ${f.ncm===n?'selected':''}>${esc(n)}</option>`).join('')}
+    </select>
+    <span class="fl">Buscar</span>
+    <input class="finput" data-f="q" placeholder="produto ou descrição..." value="${esc(f.q)}">
+  `;
+  el.querySelectorAll('[data-f]').forEach(input=>{
+    const ev = input.tagName==='INPUT' ? 'input' : 'change';
+    input.addEventListener(ev,()=>{ f[input.dataset.f]=input.value; renderers[kind](); });
+  });
+}
+
+function renderMovPage(kind){
+  if(!DATA_LOADED) return;
+  const detail = kind==='saidas' ? window.DETAIL_S : window.DETAIL_E;
+  renderFilterBar(kind, detail);
+  const rows=applyFilters(detail, state[kind]);
+  const totalLiq=rows.reduce((s,r)=>s+r[IDX.VLIQ],0);
+  const totalQty=rows.reduce((s,r)=>s+r[IDX.QTY],0);
+  const docs=new Set(rows.map(r=>r[IDX.DOC])).size;
+  const label = kind==='saidas' ? 'Vendido' : 'Comprado';
+  const color = kind==='saidas' ? 'var(--orange)' : 'var(--blue)';
+  document.getElementById(kind+'-kpi').innerHTML=`
+    <div class="kpi-card" style="--kc:${color}"><div class="kico">💵</div><div class="klbl">Total ${label}</div><div class="kval">${money(totalLiq)}</div><div class="ksub">${docs} documento(s)</div></div>
+    <div class="kpi-card" style="--kc:${color}"><div class="kico">📦</div><div class="klbl">Quantidade</div><div class="kval">${int(totalQty)}</div><div class="ksub">unidades / kg</div></div>
+    <div class="kpi-card" style="--kc:${color}"><div class="kico">🏷️</div><div class="klbl">Produtos distintos</div><div class="kval">${new Set(rows.map(r=>r[IDX.PRODUTO])).size}</div><div class="ksub">no filtro atual</div></div>
+  `;
+  const daily=aggregateDaily(rows);
+  barChart(document.getElementById(kind+'-chart'), {
+    labels:daily.dates.map(fmtDateBR),
+    series:[{name:label, values:daily.liq, color}]
+  });
+  const prods=aggregateProducts(rows).slice(0,60);
+  document.getElementById(kind+'-prods').innerHTML = prods.map(p=>`<tr><td>${esc(p.desc)}</td><td>${esc(p.ncm)}</td><td class="tr">${p.cfop}</td><td class="tr">${num(p.qty)}</td><td class="tr money">${money(p.liq)}</td></tr>`).join('') || '<tr><td colspan="5" class="empty-msg">Sem dados</td></tr>';
+  const detailRows=rows.slice().sort((a,b)=>b[IDX.DATA].localeCompare(a[IDX.DATA])).slice(0,300);
+  document.getElementById(kind+'-detail').innerHTML = detailRows.map(r=>`<tr><td>${fmtDateBR(r[IDX.DATA])}</td><td>${esc(r[IDX.DOC])}</td><td title="${esc(r[IDX.DESC])}">${esc(r[IDX.DESC]).slice(0,28)}</td><td class="tr">${r[IDX.CFOP]}</td><td class="tr">${num(r[IDX.QTY])}</td><td class="tr money">${money(r[IDX.VLIQ])}</td></tr>`).join('') || '<tr><td colspan="6" class="empty-msg">Sem dados</td></tr>';
+}
+renderers.saidas=()=>renderMovPage('saidas');
+renderers.entradas=()=>renderMovPage('entradas');
+
+// ══════════════════════════════════════════════════════════════════════════
+// FISCAL: ICMS e PIS/Cofins (usam RESUMO_DATA.by_period)
+// ══════════════════════════════════════════════════════════════════════════
+function renderFiscalTax(kind){
+  const R=window.RESUMO_DATA; if(!R) return;
+  const isIcms = kind==='icms';
+  const debKey = isIcms?'icms_debito':null, credKey = isIcms?'icms_credito':null, recKey = isIcms?'icms_a_recolher':null;
+  if(isIcms){
+    const totDeb=R.all.icms_debito, totCred=R.all.icms_credito, totRec=R.all.icms_a_recolher;
+    document.getElementById('icms-kpi').innerHTML=`
+      <div class="kpi-card" style="--kc:var(--orange)"><div class="kico">📤</div><div class="klbl">Débito (saídas)</div><div class="kval">${money(totDeb)}</div></div>
+      <div class="kpi-card" style="--kc:var(--blue)"><div class="kico">📥</div><div class="klbl">Crédito (entradas)</div><div class="kval">${money(totCred)}</div></div>
+      <div class="kpi-card" style="--kc:var(--violet)"><div class="kico">🧾</div><div class="klbl">ICMS a Recolher</div><div class="kval">${money(totRec)}</div></div>
+    `;
+    barChart(document.getElementById('icms-chart'),{labels:R.labels,series:[
+      {name:'Débito', values:R.periods.map(p=>R.by_period[p].icms_debito), color:'var(--orange)'},
+      {name:'Crédito', values:R.periods.map(p=>R.by_period[p].icms_credito), color:'var(--blue)'},
+    ]});
+    document.getElementById('icms-tbody').innerHTML=R.periods.map(p=>{const b=R.by_period[p];return `<tr><td>${esc(periodLabel(p))}</td><td class="tr">${money(b.icms_debito)}</td><td class="tr">${money(b.icms_credito)}</td><td class="tr money">${money(b.icms_a_recolher)}</td></tr>`}).join('');
+  } else {
+    const totPis=R.all.pis_a_recolher, totCof=R.all.cofins_a_recolher;
+    document.getElementById('pc-kpi').innerHTML=`
+      <div class="kpi-card" style="--kc:var(--violet)"><div class="kico">🧾</div><div class="klbl">PIS a Recolher</div><div class="kval">${money(totPis)}</div></div>
+      <div class="kpi-card" style="--kc:var(--red)"><div class="kico">🧾</div><div class="klbl">Cofins a Recolher</div><div class="kval">${money(totCof)}</div></div>
+      <div class="kpi-card" style="--kc:var(--yellow)"><div class="kico">💰</div><div class="klbl">Total a Recolher</div><div class="kval">${money(totPis+totCof)}</div></div>
+    `;
+    barChart(document.getElementById('pc-chart'),{labels:R.labels,series:[
+      {name:'PIS a recolher', values:R.periods.map(p=>R.by_period[p].pis_a_recolher), color:'var(--violet)'},
+      {name:'Cofins a recolher', values:R.periods.map(p=>R.by_period[p].cofins_a_recolher), color:'var(--red)'},
+    ]});
+    document.getElementById('pc-tbody').innerHTML=R.periods.map(p=>{const b=R.by_period[p];return `<tr><td>${esc(periodLabel(p))}</td><td class="tr">${money(b.pis_a_recolher)}</td><td class="tr">${money(b.cofins_a_recolher)}</td><td class="tr money">${money(b.pis_a_recolher+b.cofins_a_recolher)}</td></tr>`}).join('');
+  }
+}
+renderers.icms=()=>renderFiscalTax('icms');
+renderers.pc=()=>renderFiscalTax('pc');
+
+// ══════════════════════════════════════════════════════════════════════════
+// SEQUÊNCIA DE NOTAS
+// ══════════════════════════════════════════════════════════════════════════
+renderers.sequencia=function(){
+  if(!DATA_LOADED) return;
+  const S=window.SEQ_VENDAS;
+  if(!S){
+    document.getElementById('seq-kpi').innerHTML='<div class="empty-msg">Coluna de número de documento não encontrada na planilha.</div>';
+    return;
+  }
+  document.getElementById('seq-kpi').innerHTML=`
+    <div class="kpi-card" style="--kc:var(--blue)"><div class="kico">📄</div><div class="klbl">Documentos emitidos</div><div class="kval">${int(S.total_docs)}</div><div class="ksub">${S.min} a ${S.max}</div></div>
+    <div class="kpi-card" style="--kc:${S.missing_total>0?'var(--crit)':'var(--good)'}"><div class="kico">${S.missing_total>0?'⚠️':'✅'}</div><div class="klbl">Notas faltantes</div><div class="kval">${int(S.missing_total)}</div><div class="ksub">${S.gaps.length} quebra(s) de sequência</div></div>
+    <div class="kpi-card" style="--kc:var(--yellow)"><div class="kico">🔢</div><div class="klbl">Faixa esperada</div><div class="kval">${int(S.expected_total)}</div><div class="ksub">documentos no intervalo</div></div>
+  `;
+  document.getElementById('seq-gaps').innerHTML = S.gaps.map(g=>`<tr><td>${esc(periodLabel(g.period))}</td><td class="tr">${g.start}</td><td class="tr">${g.end}</td><td class="tr money">${g.count}</td><td>${g.prev_doc} (${fmtDateBR(g.prev_date)})</td><td>${g.next_doc} (${fmtDateBR(g.next_date)})</td></tr>`).join('') || '<tr><td colspan="6" class="empty-msg">Nenhuma quebra encontrada 🎉</td></tr>';
+  const periods=Object.keys(S.by_period).sort();
+  document.getElementById('seq-period').innerHTML = periods.map(p=>{const b=S.by_period[p];return `<tr><td>${esc(periodLabel(p))}</td><td class="tr">${int(b.total_docs)}</td><td class="tr">${b.min}–${b.max}</td><td class="tr">${int(b.expected_total)}</td><td class="tr" style="color:${b.missing_total>0?'var(--red)':'inherit'}">${int(b.missing_total)}</td></tr>`}).join('');
+};
+
+// ══════════════════════════════════════════════════════════════════════════
+// REFORMA TRIBUTÁRIA (TIPI_DATA - carregado sob demanda)
+// ══════════════════════════════════════════════════════════════════════════
+function ensureTipi(){
+  if(TIPI_LOADED) return Promise.resolve();
+  document.getElementById('rt-tbody').innerHTML='<tr><td colspan="7" class="loading">Carregando tabela oficial NCM × Reforma Tributária...</td></tr>';
+  return loadScript('dados/tipi_data.js?v=1').then(()=>{TIPI_LOADED=true});
+}
+let rtFilter='all';
+function classifyTipo(row){
+  if(!row) return 'sem-classificacao';
+  const tipo=row[4]||'';
+  if(tipo.includes('Zero')) return 'zero';
+  if(tipo.includes('Reduzida')) return 'reduzida';
+  if(tipo.toLowerCase().includes('monof')) return 'mono';
+  return 'integral';
+}
+function rtBadge(cls){
+  const map={zero:['zero','Alíquota Zero'],reduzida:['yellow','Alíquota Reduzida'],mono:['violet','Monofásica'],integral:['red','Tributação Integral'],'sem-classificacao':['','NCM não encontrado na TIPI']};
+  const [cls2,lbl]=map[cls]||map['sem-classificacao'];
+  return `<span class="badge ${cls2}">${lbl}</span>`;
+}
+renderers.reforma=function(){
+  if(!DATA_LOADED || !TIPI_LOADED) return;
+  const byNcm=new Map();
+  [...window.PRODS, ...window.PRODS_E].forEach(p=>{
+    if(!p.ncm) return;
+    if(!byNcm.has(p.ncm)) byNcm.set(p.ncm,0);
+    byNcm.set(p.ncm, byNcm.get(p.ncm)+p.liq);
+  });
+  const rows=[...byNcm.entries()].map(([ncm,liq])=>{
+    const t=window.TIPI_DATA[ncm];
+    return {ncm, liq, t, cls:classifyTipo(t)};
+  }).sort((a,b)=>b.liq-a.liq);
+
+  const counts={zero:0,reduzida:0,integral:0,mono:0};
+  rows.forEach(r=>{if(counts[r.cls]!=null) counts[r.cls]++});
+  document.getElementById('rt-kpi').innerHTML=`
+    <div class="kpi-card clickable ${rtFilter==='all'?'selected':''}" style="--kc:var(--text2)" onclick="setRtFilter('all')"><div class="kico">📊</div><div class="klbl">Total NCMs</div><div class="kval">${rows.length}</div><div class="ksub">cruzamento TIPI</div></div>
+    <div class="kpi-card clickable ${rtFilter==='zero'?'selected':''}" style="--kc:var(--aqua)" onclick="setRtFilter('zero')"><div class="kico">✅</div><div class="klbl">Alíquota Zero</div><div class="kval">${counts.zero}</div><div class="ksub">cesta básica nacional</div></div>
+    <div class="kpi-card clickable ${rtFilter==='reduzida'?'selected':''}" style="--kc:var(--yellow)" onclick="setRtFilter('reduzida')"><div class="kico">📉</div><div class="klbl">Alíquota Reduzida</div><div class="kval">${counts.reduzida}</div><div class="ksub">redução 60%</div></div>
+    <div class="kpi-card clickable ${rtFilter==='integral'?'selected':''}" style="--kc:var(--red)" onclick="setRtFilter('integral')"><div class="kico">💰</div><div class="klbl">Tributação Integral</div><div class="kval">${counts.integral}</div><div class="ksub">fora dos anexos de benefício</div></div>
+  `;
+  const filtered = rtFilter==='all' ? rows : rows.filter(r=>r.cls===rtFilter);
+  document.getElementById('rt-filter-label').textContent = rtFilter==='all' ? '' : '— filtrado';
+  document.getElementById('rt-tbody').innerHTML = filtered.map(r=>{
+    const t=r.t;
+    return `<tr><td>${esc(r.ncm)}</td><td title="${esc(t?t[0]:'')}">${esc(t?t[0]:'—').slice(0,50)}</td><td>${rtBadge(r.cls)}</td><td class="tr">${t?esc(t[5]):'—'}</td><td class="tr">${fmtRate(t&&t[6])}</td><td class="tr">${fmtRate(t&&t[7])}</td><td class="tr money">${money(r.liq)}</td></tr>`;
+  }).join('') || '<tr><td colspan="7" class="empty-msg">Sem dados</td></tr>';
+};
+function setRtFilter(f){rtFilter=f; renderers.reforma();}
+
+// ══════════════════════════════════════════════════════════════════════════
+// CONFERÊNCIA (consistência interna de CST/alíquota por NCM)
+// ══════════════════════════════════════════════════════════════════════════
+renderers.conferencia=function(){
+  if(!DATA_LOADED) return;
+  const C=window.CONF_S||[];
+  const totalValor=C.reduce((s,c)=>s+c.combos.reduce((s2,x)=>s2+x.valor,0),0);
+  document.getElementById('conf-kpi').innerHTML=`
+    <div class="kpi-card" style="--kc:${C.length?'var(--crit)':'var(--good)'}"><div class="kico">${C.length?'⚠️':'✅'}</div><div class="klbl">NCMs com divergência</div><div class="kval">${C.length}</div><div class="ksub">de combinação CST/alíquota</div></div>
+    <div class="kpi-card" style="--kc:var(--yellow)"><div class="kico">💰</div><div class="klbl">Valor envolvido</div><div class="kval">${money(totalValor)}</div><div class="ksub">soma de todas as combinações</div></div>
+  `;
+  if(!C.length){document.getElementById('conf-list').innerHTML='<div class="empty-msg">Nenhuma divergência encontrada 🎉</div>'; return}
+  document.getElementById('conf-list').innerHTML = C.map(item=>`
+    <div style="border:1px solid var(--border);border-radius:8px;padding:12px;margin-bottom:10px">
+      <div style="font-family:var(--fm);font-size:12px;margin-bottom:8px"><b>${esc(item.ncm)}</b> — ${esc(item.nome)}</div>
+      <table><thead><tr><th>CST ICMS</th><th class="tr">Alíq. ICMS</th><th>CST PIS</th><th class="tr">Alíq. PIS</th><th>CST Cofins</th><th class="tr">Alíq. Cofins</th><th class="tr">Notas</th><th class="tr">Valor</th></tr></thead>
+      <tbody>${item.combos.map(c=>`<tr><td>${c.cst_icms}</td><td class="tr">${pct(c.aliq_icms)}</td><td>${c.cst_pis}</td><td class="tr">${pct(c.aliq_pis)}</td><td>${c.cst_cofins}</td><td class="tr">${pct(c.aliq_cofins)}</td><td class="tr">${int(c.qtd)}</td><td class="tr money">${money(c.valor)}</td></tr>`).join('')}</tbody></table>
+    </div>`).join('');
+};
+
+// ══════════════════════════════════════════════════════════════════════════
+// Boot
+// ══════════════════════════════════════════════════════════════════════════
+if(window.RESUMO_DATA){ renderResumoKpis(); renderResumoChart(); }
+loadScript('dados/dashboard_dados.js?v=' + encodeURIComponent((window.RESUMO_DATA && window.RESUMO_DATA.generated_at) || '1'))
+  .then(()=>{ DATA_LOADED=true; Object.keys(renderers).forEach(k=>{ const p=document.getElementById('page-'+k); if(p && p.classList.contains('active')) renderers[k](); }); })
+  .catch(err=>{ console.error(err); });
+
+window.addEventListener('resize', ()=>{
+  const active=document.querySelector('.page.active');
+  if(active && renderers[active.id.replace('page-','')]) renderers[active.id.replace('page-','')]();
+});
+</script>
+</body>
+</html>
